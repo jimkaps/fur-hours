@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fur Hours: sponsored volunteering for shelter pets</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1>Fur Hours</h1>
+  <p class="tag">Companies and pet lovers pledge per verified volunteer task. Volunteers write for the pets that wait
+    longest. Every ringgit of accepted work goes to the shelter.</p>
+  <nav>
+    <button data-view="tasks" class="on">Volunteer</button>
+    <button data-view="sponsor">Sponsor</button>
+    <button data-view="ledger">Shelter ledger</button>
+    <button data-view="about">How it works</button>
+  </nav>
+  <p class="demo-note">Demo: payments are simulated; pet profiles are a small subset of PetFinder.my's Kaggle
+    starter data (credit: PetFinder.my), with shelter names invented. Model: <span id="model-info">loading…</span></p>
+</header>
+
+<main>
+  <section id="view-tasks">
+    <div class="pool">Sponsor pool: <b id="pool-left">–</b> left of <span id="pool-total">–</span> pledged ·
+      paying <b id="rate">–</b> per accepted task</div>
+    <div id="task-list"></div>
+  </section>
+
+  <section id="view-task" hidden>
+    <button class="back" data-view="tasks">← all tasks</button>
+    <div id="task-pet"></div>
+    <label for="task-text">This pet's story</label>
+    <textarea id="task-text" rows="8"></textarea>
+    <div class="row"><button id="task-submit">Submit</button><span id="task-count">0 words</span></div>
+    <div id="task-result" aria-live="polite"></div>
+  </section>
+
+  <section id="view-sponsor" hidden>
+    <h2>Pledge per verified task</h2>
+    <p>Fund staff-volunteering days, a CSR campaign or your own pledge. You pay only for contributions that pass
+      the checks (and, for borderline ones, a shelter volunteer's review), so bots and copy-paste earn nothing.
+      Unused money stays yours. Payments here are a sandbox: no card is charged.</p>
+    <form id="pledge-form">
+      <label>Sponsor name <input id="pledge-name" required maxlength="60" value="Demo Cafe Sdn Bhd"></label>
+      <label>Total pledge (RM) <input id="pledge-total" type="number" min="10" step="10" value="200" required></label>
+      <label>Per accepted task (RM) <input id="pledge-rate" type="number" min="1" step="1" value="5" required></label>
+      <button type="submit">Pledge (sandbox)</button>
+    </form>
+    <div id="pledges"></div>
+  </section>
+
+  <section id="view-ledger" hidden>
+    <h2>Waiting for a shelter volunteer's review</h2>
+    <div id="queue"></div>
+    <h2>What each shelter is owed</h2>
+    <div id="ledger"></div>
+    <button id="reset" class="quiet">Reset demo data</button>
+  </section>
+
+  <section id="view-about" hidden>
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Which pets need help most?</b> A model trained on 14,993 past PetFinder.my profiles estimates each pet's
+        chance of waiting more than a month (held-out AUC 0.67; age and breed matter most). Volunteers and sponsors
+        see the pets most likely to wait first.</li>
+      <li><b>Is the work real?</b> Every submission is checked for copying, contact details, facts that contradict
+        the pet's record, gibberish, stock filler and paste-speed. Clear faults are rejected; borderline ones go to a
+        shelter volunteer. On 2,000 real PetFinder.my descriptions it accepted 92%, sent 5% to review and wrongly
+        rejected 2.5%. Only accepted work draws on the sponsor's pledge.</li>
+      <li><b>Where does the money go?</b> Accepted tasks move pledged money to the pet's shelter on the ledger.</li>
+    </ol>
+    <p class="muted">What we tested and dropped: in this data, description length and content add almost nothing to
+      adoption speed beyond the pet's own traits (AUC 0.666 → 0.667), so we don't claim a better write-up gets a pet
+      adopted faster. See the notebook for validation and limits.
+      Pet data from PetFinder.my's Kaggle datasets (credit: PetFinder.my), or synthetic in this build.</p>
+  </section>
+</main>
+<script src="js/quality.js"></script>
+<script src="js/value.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
