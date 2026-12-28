@@ -109,7 +109,20 @@ def cells():
            "contradicts (e.g. the text says vaccinated, the record says no) and age words that don't fit the "
            "record. Some are errors in the records themselves. Weak evidence (one stray he/she, a family member "
            "mentioned) goes to human review instead of rejection: that costs reviewers about 5% of submissions "
-           "and lifts the catch rate for wrong-species and wrong-gender text from about 45% to 84%."),
+           "and lifts the catch rate for wrong-species and wrong-gender text from about 45% to 83–84%."),
+        md("### Malay\nThe same checks on descriptions written mostly in Malay, and on Malay wrong-species fakes "
+           "(kucing and anjing swapped)."),
+        code(strip_imports(open(os.path.join(SRC, "eval_language.py"), encoding="utf-8").read().split("def main():")[0]
+             .split("import quality as Q")[1]) +
+             "\nby = collections.defaultdict(list)\nfor r in rows:\n    if len(words(r['Description'])) >= 25:\n        by[lang(r['Description'])].append(r)\n"
+             "v2 = lambda r: {k: r[k] for k in ('Type','Gender','Age','Name','Vaccinated','Dewormed','Sterilized','Quantity')} | {'Description': ''}\n"
+             "ms = by['malay']\nc = collections.Counter(check(CONTACT.sub('', r['Description']), v2(r))[0] for r in ms)\n"
+             "print('malay genuine', len(ms), {k: f'{100*v/len(ms):.1f}%' for k, v in sorted(c.items())})\n"
+             "sw = {'kucing': 'anjing', 'anjing': 'kucing', 'kitten': 'puppy', 'puppy': 'kitten', 'cat': 'dog', 'dog': 'cat'}\n"
+             "n = k = 0\nfor r in ms:\n    t = r['Description']\n"
+             "    new = re.sub(r'\\b(kucing|anjing|kitten|puppy|cat|dog)\\b', lambda m: sw[m.group(1).lower()], t, flags=re.I)\n"
+             "    if new != t:\n        n += 1; k += check(CONTACT.sub('', new), v2(r))[0] != 'accept'\n"
+             "print('malay wrong-species fakes', n, 'caught', f'{100*k/n:.1f}%')"),
         md("## Export for the app\nThe browser app loads these weights (`app/model/value_model.json`)."),
         code("m = LogReg().fit([[feature_dict(r)[k] for k in ALL] for r in rows], y, ALL)\n"
              "print(json.dumps(m.to_json())[:300], '...')"),

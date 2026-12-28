@@ -8,9 +8,9 @@ const Q = (() => {
     "will not regret", "adopt don't shop", "adopt dont shop", "perfect companion", "sweet and loving",
     "brighten your", "unconditional love", "loyal companion", "don't miss", "make a great addition",
     "would make a wonderful", "is waiting for you", "heart of gold", "as an ai", "certainly! here"];
-  const CAT = /\b(cats?|kittens?|kitty|kitties|meows?|purr\w*|feline)\b/i;
-  const DOG = /\b(dogs?|pupp(y|ies)|pups?|doggy|doggie|woof|barks?|canine)\b/i;
-  const HE = /\b(he|him|his|boy)\b/i, SHE = /\b(she|her|hers|girl)\b/i;
+  const CAT = /\b(cats?|kittens?|kitty|kitties|meows?|purr\w*|feline|kucing)\b/i;
+  const DOG = /\b(dogs?|pupp(y|ies)|pups?|doggy|doggie|woof|barks?|canine|anjing)\b/i;
+  const HE = /\b(he|him|his|boy|jantan)\b/i, SHE = /\b(she|her|hers|girl|betina)\b/i;
   const YOUNG = /\b(pupp(y|ies)|kittens?|newborn|baby)\b/i, OLD = /\b(senior|elderly)\b/i;
   const FAMILY = /\b(mother|mummy|mommy|mama|mum|mom|ibu|father|papa|sister|brother|siblings?|litter|babies|pups|puppies|kittens|owner|master|wife|husband)\b/i;
   const CONTACT = /(https?:\/\/|www\.|\b[\w.+-]+@[\w-]+\.\w+|\b(\+?6?0)?1\d[- ]?\d{3,4}[- ]?\d{4}\b|\bwhats ?app\b|\bwa\.me\b|\btelegram\b|\bpaypal\b|\bt\.me\b|\bcrypto|\bbitcoin)/i;

@@ -27,10 +27,10 @@ STOCK = ("looking for a loving", "forever home", "loving home", "furever", "bund
          "will not regret", "adopt don't shop", "adopt dont shop", "perfect companion", "sweet and loving",
          "brighten your", "unconditional love", "loyal companion", "don't miss", "make a great addition",
          "would make a wonderful", "is waiting for you", "heart of gold", "as an ai", "certainly! here")
-CAT = re.compile(r"\b(cats?|kittens?|kitty|kitties|meows?|purr\w*|feline)\b", re.I)
-DOG = re.compile(r"\b(dogs?|pupp(y|ies)|pups?|doggy|doggie|woof|barks?|canine)\b", re.I)
-HE = re.compile(r"\b(he|him|his|boy)\b", re.I)
-SHE = re.compile(r"\b(she|her|hers|girl)\b", re.I)
+CAT = re.compile(r"\b(cats?|kittens?|kitty|kitties|meows?|purr\w*|feline|kucing)\b", re.I)
+DOG = re.compile(r"\b(dogs?|pupp(y|ies)|pups?|doggy|doggie|woof|barks?|canine|anjing)\b", re.I)
+HE = re.compile(r"\b(he|him|his|boy|jantan)\b", re.I)
+SHE = re.compile(r"\b(she|her|hers|girl|betina)\b", re.I)
 YOUNG = re.compile(r"\b(pupp(y|ies)|kittens?|newborn|baby)\b", re.I)
 OLD = re.compile(r"\b(senior|elderly)\b", re.I)
 FAMILY = re.compile(r"\b(mother|mummy|mommy|mama|mum|mom|ibu|father|papa|sister|brother|siblings?|litter|"
