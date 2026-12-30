@@ -14,6 +14,8 @@
   const fresh = () => ({ pledges: [{ name: "Demo sponsor", total: 200, rate: 5, spent: 0 }], done: [], ledger: {}, queue: [] });
   let S = JSON.parse(localStorage.getItem(KEY) || "null") || fresh();
   S.queue = S.queue || [];
+  S.pilot = S.pilot || [];
+  const PILOT = new URLSearchParams(location.search).has("pilot");
   function pay(pet, text, task) {
     const p = S.pledges.find(p => p.total - p.spent >= p.rate);
     if (p) { p.spent += p.rate; S.ledger[pet.shelter] = (S.ledger[pet.shelter] || 0) + p.rate; }
@@ -70,6 +72,7 @@
         ${esc(cur.Age)} months · colours: ${esc((cur.colours || []).join(", "))} · vaccinated: ${["", "yes", "no", "not sure"][cur.Vaccinated]}</p>
       <p class="muted">Notes from the rescuer: ${esc(cur.notes || "–")}</p>
       <p class="muted">Current description: ${esc(cur.Description || "(none)")}</p>`;
+    $("#pilot-label").hidden = true;
     $("#task-text").value = ""; $("#task-result").innerHTML = ""; $("#task-count").textContent = "0 words";
     show("task");
   }
@@ -79,6 +82,10 @@
     const others = pets.filter(p => p !== cur).map(p => p.Description).filter(Boolean)
       .concat(S.done.map(d => d.text || ""), S.queue.map(q => q.text)).filter(Boolean);
     const [verdict, reasons] = Q.check(text, cur, others, (Date.now() - openedAt) / 1000, TASKS[curTask].min);
+    if (PILOT) {
+      S.pilot.push({ pet: cur.PetID, task: curTask, text, verdict, reasons, seconds: Math.round((Date.now() - openedAt) / 1000), self: "" });
+      save(); $("#pilot-label").hidden = false; $("#pilot-thanks").textContent = "";
+    }
     const why = reasons.map(r => `<li>${esc(Q.REASONS[r] || r)}</li>`).join("");
     if (verdict === "accept") {
       const p = pay(cur, text, curTask);
@@ -117,7 +124,21 @@
     $("#ledger").innerHTML = rows.length ? `<table><tr><th>Shelter</th><th>Owed (RM)</th></tr>${rows.map(([s, v]) =>
       `<tr><td>${esc(s)}</td><td>${v}</td></tr>`).join("")}</table>` : "<p>No accepted tasks yet.</p>";
   }
-  $("#reset").onclick = () => { S = fresh(); save(); show("ledger"); };
+  $("#reset").onclick = () => { S = { ...fresh(), pilot: S.pilot }; save(); show("ledger"); };
 
+  if (PILOT) {
+    $("#pilot-bar").hidden = false;
+    document.querySelectorAll("[data-honest]").forEach(b => b.onclick = () => {
+      const last = S.pilot[S.pilot.length - 1]; if (!last) return;
+      last.self = b.dataset.honest; save(); $("#pilot-thanks").textContent = "Thanks, noted.";
+    });
+    $("#pilot-copy").onclick = async () => {
+      const out = JSON.stringify({ app: "fur-hours-pilot", v: 1, when: new Date().toISOString().slice(0, 10),
+        ease: $("#pilot-ease").value, again: $("#pilot-again").value, note: $("#pilot-note").value.slice(0, 300),
+        entries: S.pilot });
+      try { await navigator.clipboard.writeText(out); $("#pilot-msg").textContent = `Copied ${S.pilot.length} entries: paste them into a message to the person who invited you.`; }
+      catch { prompt("Copy this and send it to the person who invited you:", out); }
+    };
+  }
   show("tasks");
 })();
