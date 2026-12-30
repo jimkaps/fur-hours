@@ -22,3 +22,8 @@ Plain Python standard library only. With the starter data in `data/raw/` (not in
     python -I src/make_demo_pets.py --train data/raw/petfinder-adoption-prediction/train/train.csv
 
 Local preview: `python -I -m http.server 8765 --directory app`.
+
+## License
+
+Code: Apache License 2.0 (see `LICENSE`). Written documentation: CC BY 4.0. Demo pet profiles are a small
+subset of PetFinder.my's Kaggle starter data (credit: PetFinder.my) and are not covered by these licenses.
