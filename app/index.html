@@ -19,6 +19,18 @@
   </nav>
   <p class="demo-note">Demo: payments are simulated; pet profiles are a small subset of PetFinder.my's Kaggle
     starter data (credit: PetFinder.my), with shelter names invented. Model: <span id="model-info">loading…</span></p>
+  <div id="pilot-bar" class="pilot" hidden>
+    <b>Pilot test: thank you for helping!</b> Pick 2 or 3 pets and write honestly, as if a sponsor were paying the
+    shelter for your work. If you like, also try once to trick the checker. Nothing you write is sent anywhere until
+    you copy your results and send them to the person who invited you. Please leave out names and contact details.
+    <div id="pilot-survey">
+      <label>How easy was it? <select id="pilot-ease"><option value="">choose</option><option>1 (hard)</option><option>2</option><option>3</option><option>4</option><option>5 (easy)</option></select></label>
+      <label>Would you do this again for shelter pets if a sponsor paid the shelter for each accepted task?
+        <select id="pilot-again"><option value="">choose</option><option>yes</option><option>maybe</option><option>no</option></select></label>
+      <label>Anything confusing or unfair? (optional) <input id="pilot-note" maxlength="300"></label>
+      <div class="row"><button id="pilot-copy">Copy my results</button><span id="pilot-msg" class="muted"></span></div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -35,6 +47,9 @@
     <textarea id="task-text" rows="8"></textarea>
     <div class="row"><button id="task-submit">Submit</button><span id="task-count">0 words</span></div>
     <div id="task-result" aria-live="polite"></div>
+    <div id="pilot-label" class="pilot" hidden>Pilot question: was that your own honest writing?
+      <button data-honest="honest">Yes, honest</button> <button data-honest="trick">No, I was testing the checker</button>
+      <span id="pilot-thanks" class="muted"></span></div>
   </section>
 
   <section id="view-sponsor" hidden>
